@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>L1G</title>
+    <link rel="stylesheet" href="base.css">
+    <script src="L1G.js"></script>
+    <style>
+     :root {
+       --bg: #e4e4e4;
+       --bg2: #d4d4d4;
+       --primary: #ff9800;
+       --primary-text: #000;
+       --secondary: #9b59b6;
+       --secondary-text: #fff;
+       --secondary-dark: #814b96;
+       --text: #000;
+     }
+
+     body {
+       margin: 0;
+       background-color: var(--bg2);
+       color: var(--text);
+     }
+
+     header {
+       position: fixed;
+       width: calc(100vw - 24px);
+       top: 0;
+       left: 0;
+       margin: 0;
+       padding-left: 12px;
+       padding-right: 12px;
+       height: 64px;
+       background-color: var(--primary);
+       box-shadow: #666 0px 2px 3px;
+       z-index: 2048;
+     }
+
+     header > div {
+       display: flex;
+       flex-direction: row;
+       align-items: center;
+       color: var(--primary-text);
+       font-weight: bold;
+       width: 100%;
+       height: 100%;
+     }
+
+     .brand {
+       font-size: 1.2em;
+       min-width: 12em;
+     }
+
+     .spacer {
+       width: 100%;
+     }
+
+     .main {
+       margin-top: 64px;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       width: 100%;
+     }
+
+     article {
+       background-color: var(--bg);
+       box-shadow: #666 0px 0px 3px;
+       max-width: 900px;
+       width: 100%;
+       padding: 24px;
+       margin-top: 32px;
+       border-radius: 10px;
+       margin-bottom: 2em;
+       text-align: justify;
+     }
+
+     h1 {
+       font-size: 2em;
+     }
+
+     h2 {
+       margin-top: 2em;
+     }
+
+     .code {
+       /* background-color: #333;
+          color: white; */
+       /* color: #657b83;
+          background-color: #fdf6e3; */
+       color: black;
+       background-color: rgba(255, 255, 0, .08);
+       
+       padding: 1em;
+       border-radius: 10px;
+       border-style: solid;
+       border-width: 1px;
+       border-color: #333;
+     }
+
+     .strengths {
+       display: flex;
+       flex-direction: row;
+       flex-wrap: wrap;
+       align-items: center;
+       justify-content: center;
+       gap: 30px;
+     }
+     .strengths > div {
+       width: 240px;
+       height: 260px;
+       padding-top: 12px;
+       text-align: center;
+       font-size: 1.5em;
+       display: flex;
+       flex-direction: column;
+       font-weight: bold;
+       align-items: center;
+       justify-content: center;
+       gap: 10px;
+       background-color: var(--secondary);
+       color: var(--secondary-text);
+       border-radius: 30px;
+       box-shadow: #666 0px 2px 2px;
+     }
+     .strength-img {
+       height: 120px;
+       width: 120px;
+     }
+     .strength-text {
+       height: 3em;
+     }
+
+
+     .cited-img {
+       position: relative;
+       display: flex;
+       flex-direction: column;
+     }
+     .cited-img > .cite {
+       position: absolute;
+       bottom: 0;
+       right: 0;
+       font-size: 6px;
+       text-align: right;
+       font-style: italic;
+       background-color: #cecece88;
+       border-radius: 5px;
+       padding: 2px;
+     }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">
+          <span l="en">L1G translation tool</span>
+          <span l="es">L1G para traducciones</span>
+          <span l="ca">L1G per traduccions</span>
+        </div>
+        <div class="spacer"></div>
+        <div class="l1g-selector right" activator-text=""></div>
+      </div>
+    </header>
+
+    <div class="main">
+      <article>
+        <h1>L1G translation tool</h1>
+
+
+        <div class="descripton">
+          <p l="en">L1G is a simple tool to implement translations in your HTML webpage which can work without any JavaScript. It is good at providing a handful of languages in a page, like 2, 3, 4... but if you plan on translating your project to more than 5 languages, then this tool might be too basic for your needs (although, it will work).</p>
+          <p l="es">L1G es una herramienta para implementar facilmente traducciones en tus páginas web HTML que puede funcionar sin JavaScript. Funciona muy bien para unos pocos idiomas, como 2, 3, 4... pero para más de 5, puede que L1G sea demasiado básico para ti (aunque funcionará)</p>
+          <p l="ca">L1G és una eina per implementar facilment traduccions a les teves pàgines web HTML que pot funcionar sense res de JavaScript. L'heina esta pensada per manetjar uns pocs idiomes, com 2, 3, 4... però si en necessites més de 5, potser L1G sigui massa bàsic pel teu cas (tot i que funcionarà)</p>
+
+          <h2 l="en">Main features</h2>
+          <h2 l="es">Funciones principales</h2>
+          <h2 l="ca">Funcions principals</h2>
+
+          <div class="strengths">
+            <div>
+              <img class="strength-img" src="img/fast.svg">
+              <div class="strength-text">
+                <p l="en">Blazing fast</p>
+                <p l="es">Super rápido</p>
+                <p l="ca">Extremadament ràpid</p>
+              </div>
+            </div>
+
+            <div>
+              <img class="strength-img" src="img/ez.svg">
+              <div class="strength-text">
+                <p l="en">Easy and intuitive</p>
+                <p l="es">Fácil e intuitivo</p>
+                <p l="ca">Fàcil i intuitiu</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="cited-img">
+                <img class="strength-img" src="img/nojs.png">
+                <a class="cite" target="_blank" href="https://noscript.net/">NoScript logo by Giorgio Maone</a>
+              </div>
+              <div class="strength-text">
+                <p>
+                  JavaScript
+                  <span l="en">is optional</span>
+                  <span l="ca es">opcional</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <h2 l="en">Can I use it in my own website?</h2>
+        <h2 l="es">¿Puedo usarla en mi página web?</h2>
+        <h2 l="ca">Puc fer-la servir a la meva pàgina web?</h2>
+
+        <p l="en">
+          <b>OF COURSE YES!</b> This is an Open Source project, so I am happy to share it with the world, so feel free to use and reuse this tool everywhere on the world wide web. All the code is under the <a href="license.html">Apache 2.0 license</a>.
+        </p>
+        <p l="es">
+          <b>¡CLARO QUE SÍ!</b> Este proyecto es de software libre, y estoy contento de poder compartirlo con todo el mundo. Sientete libre de usar y reusar la herramienta a lo largo y ancho de internet. Todo el código esta bajo la licencia <a href="license.html">Apache 2.0 license</a>.
+        </p>
+        <p l="ca">
+          <b>ES CLAR QUE SÍ!</b> Aquest projecte és de software lliure, i estic content de poder compartir-lo amb el món. Així que sentit lliure d'emprar l'eina per tots els racons d'internet que s'et puguin acudir. Tot el codi està sota la llicència <a href="license.html">Apache 2.0 license</a>.
+        </p>
+
+        <p l="en">
+          You may use my service <a href="https://l1g.kitsune.cat">l1g.kitsune.cat</a>. Or host the files yourself. You can also introduce any modifications you wish, but please keep the "@NOTICE" message. Also, if you ever get rich thanks to this tool, invite me to lunch! (this is not legally enforced, but it would be nice if you did ;).
+        </p>
+        <p l="es">
+          Puedes usar mi servicio <a href="https://l1g.kitsune.cat">l1g.kitsune.cat</a>.
+          O alojarte los archivos tu mismo. Además, puedes aplicar todas las modificaciones que quieras, pero porfavor, conserva el mensaje que empieza por "@NOTICE" . Finalmente, si llegas a hacerte rico gracias a esta herramienta, acuerdate de mi e invitame a cenar (no es un requisito legal, pero seria un buen detalle por tú parte ;)
+        </p>
+        <p l="ca">
+          Pots fer servir el meu servei <a href="https://l1g.kitsune.cat">l1g.kitsune.cat</a>. O pots allotjar-lo per tú mateix. També pots introduir totes les modificacions que et convenguin, però perfavor, conserva el missatge que comença per "@NOTICE". Ah!, per cert, si mai t'arrives a fer ric gràcies a aquesta eina, enrecorde't de jo i convide'm a sopar (no és un requisit legal, però seria tot un detall per part teva ;).
+        </p>
+
+        
+        <div class="example">
+          <h2 l="en">Example</h2>
+          <h2 l="es">Ejemplo</h2>
+          <h2 l="ca">Exemple</h2>
+          <pre class="code">&lt;html&gt;
+  &lt;head&gt;
+    &lt;link rel="stylesheet" href="https://l1g.kitsune.cat/translate.css?full=1&langs=en,es,ca"&gt;
+    &lt;script src="https://l1g.kitsune.cat/L1G.js"&gt;&lt;/script&gt; &lt;!-- optional --&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;div class='l1g-selector'&gt;&lt;/div&gt; &lt;!-- optional --&gt;
+
+    &lt;p l="en"&gt;My text in english&lt;/p&gt;
+    &lt;p l="es"&gt;Mi texto en castellano&lt;/p&gt;
+    &lt;p l="ca"&gt;El meu text en català&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+        </div>
+
+        
+        <h2 l="en">How does it work</h2>
+        <h2 l="es">Cómo funciona</h2>
+        <h2 l="ca">Com funciona</h2>
+
+        <p l="en">
+          The main idea is to use a CSS stylesheet that automaticly adapts to the user prefered language, by detecting it on the server side, and hidding all other language's text:
+        </p>
+        <p l="es">
+          La idea principal es utilizar un esquema de CSS que se adapta automáticamente según la preferencia del usuario, detectada en el servidor, escondiendo los textos en otros idiomas.
+        </p>
+        <p l="ca">
+          La idea principal és utilizar un esquema de CSS que s'adapta automàticament segons l'idioma preferit per l'usuari, detectat en el servidor, amagant la resta de textos.
+        </p>
+
+        <pre class="code">&lt;link rel="stylesheet" href="https://l1g.kitsune.cat/translate.css?langs=en,es,ca"&gt;</pre>
+
+        <p l="en">
+          Don't forget to specify the available languages in the <code>"?langs=..."</code> parameter if you want to use L1G without JavaScript. Optionally, some JavaScript can be loaded to give a more rich expirience, such as allowing the user to change the language and remember that preference in a cookie, besides automaticly detecting available languages:
+        </p>
+        <p l="es">
+          No olvides especificar los idiomas disponibles dentro del parámetro <code>"?langs=..."</code> si deseas usar L1G sin JavaScript. Opcionalmente, se puede cargar un código JavaScript para ofrecer una mejor experiencia, con detalles como permitir al usuario cambiar el idioma, recordar la selección en una galleta, así como detectar automáticamente los idiomas disponibles.
+        </p>
+        <p l="ca">
+          No olvidis especificar els idiomes disponibles dins el paràmetre <code>"?langs=..."</code> si desitjes fer servir L1G sense JavaScript. Opcionalment, es pot inserir un codi JavaScript per oferir una millor experiència, amb detalls com el de permetre a l'usuari escollir l'idioma, recordar aquesta selecció en una galeta, així com detectar automàticament els idiomes disponibles.
+        </p>
+
+        <pre class="code">&lt;script src="https://l1g.kitsune.cat/L1G.js"&gt;&lt;/script&gt;</pre>
+
+        <p l="en">
+          With the JavaScript code, you can place the translate button wherever you wish on your website by creating the following DIV tag:
+        </p>
+        <p l="es">
+          Con el código JavaScript, puedes colocar el botón de traducciones dónde te apetezca mediante la siguiente etiqueta DIV:
+        </p>
+        <p l="ca">
+          Amb el codi JavaScript, pots colocar el botó de traduccions a on et vengui de gust mitjançant la següent etiqueta DIV:
+        </p>
+
+        <pre class="code">&lt;div class='l1g-selector'&gt;&lt;/div&gt;</pre>
+
+        <div>
+          <div l="en">
+            <p>The js code also exposes the following functions for you to play with:</p>
+
+            <div><b><code>L1G(lang, force)</code></b> to apply the translation for the given language. If false is false, then the following criteria will be used:
+              <ol>
+                <li>L1G(lang) <i>lang</i> parameter</li>
+                <li>Language cookie (<code>"language"</code>)</li>
+                <li>Web browser preference</li>
+                <li>Defined <code>window.L1G_DEFAULT_LANGUAGE</code> global</li>
+                <li><code>"en"</code></li>
+              </ol>
+            </div>
+          </div>
+
+          <div l="es">
+            <p>El código js tambien expone las siguientes funciones para ser controlado:</p>
+
+            <div><b><code>L1G(lang, force)</code></b> para aplicar la traducció del idioma especificado. Si no se fuerza (<i>force</i>), se aplicara este criterio:
+              <ol>
+                <li>L1G(lang) parámetro de idioma <i>lang</i></li>
+                <li>Galleta de idioma (cookie <code>"language"</code>)</li>
+                <li>Preferencias del navegador web</li>
+                <li>Definición de la global <code>window.L1G_DEFAULT_LANGUAGE</code></li>
+                <li><code>"en"</code></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div l="ca">
+          <p>El codi js també exposa les següents funcions perquè puguis controlar-lo:</p>
+
+          <div><b><code>L1G(lang, force)</code></b> per aplicar la traducció de l'idioma especificat. Si no es força (<i>force</i>), s'aplica aquest criteri:
+            <ol>
+              <li>L1G(lang) paràmetre d'idioma <i>lang</i></li>
+              <li>Galeta de llenguatge (cookie <code>"language"</code>)</li>
+              <li>Preferències del navegador web</li>
+              <li>Definició de la global <code>window.L1G_DEFAULT_LANGUAGE</code></li>
+              <li><code>"en"</code></li>
+            </ol>
+          </div>
+        </div>
+
+
+        <p l="en">
+          Then, you simply write your static HTML file (it also works with dynamic content), and add the translations you wish by using the following pattern for HTML elemen attributes:
+        </p>
+        <p l="es">
+          Después, simplemente escribe tu fichero HTML estático (también permite contenido dinámico), y añade tus traducciones con este patron para los atributos de un elemento HTML:
+        </p>
+        <p l="ca">
+          Després, simplement escriu el teu fitxer HTML estàtic (també permet contingut dinàmic), y afegeix les teves traduccions amb aquest patró pels atributs d'un element HTML:
+        </p>
+
+        <pre l="en">l="LANGUAGE_CODE"</pre>
+        <pre l="es ca">l="IDIOMA"</pre>
+
+        <p l="en">
+          Where LANGUAGE_CODE is a two letter representation as defined by the <a target="_blank" href="https://www.loc.gov/standards/iso639-2/php/code_list.php">ISO 639-1 Code</a>.
+        </p>
+        <p l="es">
+          Siendo IDIOMA un código de dos letras que sigue el estándar <a target="_blank" href="https://www.loc.gov/standards/iso639-2/php/code_list.php">ISO 639-1 Code</a>.
+        </p>
+        <p l="ca">
+          Substitueix IDIOMA pel codi de dos lletres segons defineix l'estàndar <a target="_blank" href="https://www.loc.gov/standards/iso639-2/php/code_list.php">ISO 639-1 Code</a>.
+        </p>
+
+        <h2 l="en">Open Source ♥</h2>
+        <h2 l="es">Software libre ♥</h2>
+        <h2 l="ca">Software lliure ♥</h2>
+
+        <p l="en">
+          L1G is an Open Source project created by LluísE. You may find a copy of all the code <a href="https://github.com/lluises/l1g">here, at my GitHub account</a>
+        </p>
+        <p l="es">
+          L1G es un proyecto de código abierto creado por LluísE. Puedes obtener una copia de todo el código fuente <a href="https://github.com/lluises/l1g">aquí, en mi cuenta de GitHub</a>
+        </p>
+        <p l="ca">
+          L1G és un projecte de códi lliure creat per en LluísE. Pots aconseguir una còpia de tot el codi font <a href="https://github.com/lluises/l1g">aquí, a la meva conta de GitHub</a>
+        </p>
+
+      </article>
+    </div>
+  </body>
+</html>

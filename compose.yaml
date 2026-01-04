@@ -1,0 +1,16 @@
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "127.0.0.1:6016:80"
+    restart: always
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./www:/app
+  php:
+    build:
+      context: .
+      dockerfile: PHP.Dockerfile
+    restart: always
+    volumes:
+      - ./www:/app

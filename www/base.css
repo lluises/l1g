@@ -1,0 +1,106 @@
+/*
+ * L1G base CSS
+ * More at: https://l1g.kitsune.cat/
+ */
+
+[l] {
+  display: none;
+}
+
+[l~="en"] {
+  display: revert;
+}
+
+
+.l1g-selector {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 64px;
+}
+
+.l1g-selector-activator {
+  width: 38px;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  text-align: center;
+  justify-content: center;
+  height: 38px;
+}
+.l1g-selector-activator > img {
+  height: 80%;
+  margin: 0;
+  padding: 0;
+}
+
+.l1g-selector-cont {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  flex-direction: column;
+  width: 8em;
+  max-height: 50vh;
+  overflow-y: scroll;
+  top: 0;
+  left: 0;
+  box-shadow: #000 0px 0px 5px;
+}
+.l1g-selector.right > .l1g-selector-cont {
+  left: auto;
+  right: 0;
+}
+
+.l1g-selector-button, .l1g-selector-activator {
+  margin: 0;
+  font-size: 100%;
+  border-radius: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2em;
+  background-color: #9b59b6;
+  color: #fff;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #fff;
+  text-align: center;
+}
+.l1g-selector-button {
+  padding: 4px;
+  font: inherit;
+  width: 100%;
+}
+.l1g-selector-button:hover, .l1g-selector-activator:hover {
+  background-color: #814b96;
+  border-color: #ff9800;
+  color: #fff;
+  font-weight: bold;
+}
+.l1g-selector-button:active, .l1g-selector-activator:active {
+  color: #fff;
+  background-color: black;
+}
+
+@media (pointer:none), (pointer:coarse) {
+  .l1g-selector-cont {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: auto;
+    height: 100vh;
+    max-height: 100vh;
+    width: 100vw;
+    background-color: rgba(0, 0, 0, .7);
+    z-index: 4096;
+  }
+  .l1g-selector.right > .l1g-selector-cont {
+    left: 0;
+  }
+
+  .l1g-selector-button {
+    max-width: 15em;
+    font-size: 1.4em;
+  }
+}
